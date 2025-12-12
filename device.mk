@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: 2022-2024 The LineageOS Project
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
 
@@ -25,7 +25,6 @@ TARGET_SCREEN_WIDTH := 720
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
-    init.mmi.acdb.sh \
     init.oem.fingerprint.sh \
     init.oem.fingerprint2.sh \
     init.mmi.overlay.rc
@@ -42,9 +41,17 @@ PRODUCT_PACKAGES += \
     android.hardware.nfc@1.2-service
 
 # Overlay
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lmodroid
+PRODUCT_PACKAGES += \
+    FrameworksResDevice \
+    FrameworksResDeviceRetin \
+    FrameworksResDeviceRetmea \
+    FrameworksResDeviceXT2127-3 \
+    LineagePlatformDevice \
+    SystemUIResDevice \
+    WifiResDevice \
+    WifiResDeviceRetin \
+    WifiResDeviceRetmea \
+    WifiResDeviceXT2127-3
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -66,6 +73,12 @@ $(foreach DEVICE_SKU, $(DEVICE_NFC_SKUS), \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/unavail.android.hardware.sensor.compass.xml
+
+# Properties
+PRODUCT_PACKAGES += \
+    carrier.retin.prop \
+    carrier.retmea.prop \
+    hardware.sku.XT2127-3.prop
 
 # Shipping API level
 BOARD_SHIPPING_API_LEVEL := 30
